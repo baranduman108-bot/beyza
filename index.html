@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyza ❤️</title>
+<style>
+*{box-sizing:border-box;font-family:Arial;margin:0;padding:0}
+body{
+display:flex;justify-content:center;align-items:center;
+height:100vh;overflow:hidden;
+background:linear-gradient(135deg,#ff77aa,#ffc3d9,#ffe4ef);
+}
+.card{
+position:relative;z-index:2;
+width:min(92vw,430px);
+padding:30px;border-radius:24px;
+background:rgba(255,255,255,.22);
+backdrop-filter:blur(12px);
+text-align:center;
+box-shadow:0 12px 40px rgba(0,0,0,.2)
+}
+h1{color:#fff;font-size:34px;margin-bottom:30px}
+#buttons{position:relative;height:140px}
+button{
+border:none;border-radius:40px;padding:16px 30px;
+font-size:22px;font-weight:bold;cursor:pointer;
+transition:.25s;
+}
+#yes{background:#37b24d;color:#fff;position:absolute;left:25%;top:45px}
+#no{background:#ff4d6d;color:#fff;position:absolute;left:55%;top:45px}
+#final{display:none;color:#fff}
+#final h2{font-size:40px;margin-bottom:20px;animation:pulse 1s infinite}
+#final p{font-size:22px;line-height:1.5}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.heart{
+position:fixed;bottom:-40px;color:#ff2d55;
+animation:rise linear infinite;pointer-events:none;
+}
+@keyframes rise{
+0%{transform:translateY(0) scale(.6);opacity:0}
+20%{opacity:1}
+100%{transform:translateY(-120vh) scale(1.4) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1 id="q">Beyza ❤️<br>Görkem'i seviyor musun?</h1>
+<div id="buttons">
+<button id="yes">Evet ❤️</button>
+<button id="no">Hayır 🙈</button>
+</div>
+<div id="final">
+<h2>💖 Ben de seni çok seviyorum kuzum benim 💖</h2>
+<p>İyi ki varsın Beyza.<br>Seni her zaman çok seveceğim. 🌹</p>
+</div>
+</div>
+<script>
+for(let i=0;i<100;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.textContent=Math.random()>0.5?"❤":"💖";
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(16+Math.random()*26)+"px";
+ h.style.animationDuration=(4+Math.random()*5)+"s";
+ h.style.animationDelay=(Math.random()*5)+"s";
+ document.body.appendChild(h);
+}
+const texts=[
+"Emin misin? 🥺","Bir daha düşün ❤️","Kalbini dinle 💕","Gerçekten mi? 😢",
+"Bence cevabın EVET 😍","Son kararın mı? 🥹","Hadi ama 😊",
+"Lütfen bir daha düşün 🌹","Beni üzeceksin 😭","Hayır yakışmadı 🤭",
+"Son kez soruyorum ❤️","Evet'e bassan? 😄"
+];
+let idx=0,ys=1,ns=1;
+const q=document.getElementById("q"),yes=document.getElementById("yes"),no=document.getElementById("no");
+yes.onclick=()=>{
+ document.getElementById("buttons").style.display="none";
+ q.style.display="none";
+ document.getElementById("final").style.display="block";
+ for(let i=0;i<120;i++){
+  let c=document.createElement("div");
+  c.textContent="💖";
+  c.style.position="fixed";
+  c.style.left=Math.random()*100+"vw";
+  c.style.top="-20px";
+  c.style.fontSize=(18+Math.random()*24)+"px";
+  c.style.transition="3.5s linear";
+  document.body.appendChild(c);
+  setTimeout(()=>{c.style.top="110vh";c.style.transform="rotate(720deg)"},10);
+ }
+};
+no.onclick=()=>{
+ q.innerHTML=texts[idx%texts.length];
+ idx++;
+ ys+=0.18; ns=Math.max(.18,ns-.08);
+ yes.style.transform="scale("+ys+")";
+ no.style.transform="scale("+ns+")";
+ no.style.left=(Math.random()*(window.innerWidth-120))+"px";
+ no.style.top=(Math.random()*(window.innerHeight-90))+"px";
+ if(navigator.vibrate) navigator.vibrate(60);
+};
+</script>
+</body>
+</html>
